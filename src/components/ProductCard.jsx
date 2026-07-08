@@ -1,24 +1,33 @@
+import { Link } from "react-router-dom";
+
 function ProductCard({
-    name,
-    price,
-    category,
-    image,
+  product,
 }) {
-    return (
-        <div className="card">
-            <img
-                src={image}
-                alt={name}
-                width="200"
-            />
 
-            <h2>{name}</h2>
+  return (
+    <div className="card">
 
-            <p>{price}</p>
+      <img
+        src={product.image}
+        alt={product.name}
+      />
 
-            <p>{category}</p>
-        </div>
-    );
+      <h2>{product.name}</h2>
+
+      <p>{product.price}</p>
+
+      <p>{product.category}</p>
+
+      <Link
+        to={`/product/${product.id}`}
+      >
+        <button>
+          View Details
+        </button>
+      </Link>
+
+    </div>
+  );
 }
 
 export default ProductCard;

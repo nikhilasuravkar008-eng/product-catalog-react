@@ -1,16 +1,27 @@
 import { useState } from "react";
+
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+} from "react-router-dom";
+
 import "./App.css";
 
 import products from "./data/products";
 import ProductCard from "./components/ProductCard";
+import ProductDetails from "./pages/ProductDetails";
 
 function App() {
 
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All");
+  const [search, setSearch] =
+    useState("");
 
-  const filteredProducts = products.filter(
-    (product) => {
+  const [category, setCategory] =
+    useState("All");
+
+  const filteredProducts =
+    products.filter((product) => {
 
       const matchSearch =
         product.name
@@ -27,80 +38,106 @@ function App() {
         matchSearch &&
         matchCategory
       );
-    }
-  );
+    });
 
   return (
-    <div className="container">
+    <BrowserRouter>
 
-      <h1>Product Catalog</h1>
+      <Routes>
 
-      <input
-        type="text"
-        placeholder="Search Product"
-        value={search}
-        onChange={(e) =>
-          setSearch(e.target.value)
-        }
-      />
+        <Route
+          path="/"
+          element={
+            <div className="container">
 
-      <div className="filter-buttons">
+              <h1>Product Catalog</h1>
 
-        <button
-          onClick={() =>
-            setCategory("All")
+              <input
+                type="text"
+                placeholder="Search Product"
+                value={search}
+                onChange={(e) =>
+                  setSearch(
+                    e.target.value
+                  )
+                }
+              />
+
+              <div className="filter-buttons">
+
+                <button
+                  onClick={() =>
+                    setCategory("All")
+                  }
+                >
+                  All
+                </button>
+
+                <button
+                  onClick={() =>
+                    setCategory(
+                      "Robotics"
+                    )
+                  }
+                >
+                  Robotics
+                </button>
+
+                <button
+                  onClick={() =>
+                    setCategory("AI")
+                  }
+                >
+                  AI
+                </button>
+
+                <button
+                  onClick={() =>
+                    setCategory(
+                      "Coding"
+                    )
+                  }
+                >
+                  Coding
+                </button>
+
+              </div>
+
+              <p>
+                Showing
+                {" "}
+                {filteredProducts.length}
+                {" "}
+                Products
+              </p>
+
+              <div className="products-grid">
+
+                {filteredProducts.map(
+                  (product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                    />
+                  )
+                )}
+
+              </div>
+
+            </div>
           }
-        >
-          All
-        </button>
+        />
 
-        <button
-          onClick={() =>
-            setCategory("Robotics")
+        <Route
+          path="/product/:id"
+          element={
+            <ProductDetails />
           }
-        >
-          Robotics
-        </button>
+        />
 
-        <button
-          onClick={() =>
-            setCategory("AI")
-          }
-        >
-          AI
-        </button>
+      </Routes>
 
-        <button
-          onClick={() =>
-            setCategory("Coding")
-          }
-        >
-          Coding
-        </button>
-
-      </div>
-
-      <p>
-        Showing {filteredProducts.length} Products
-      </p>
-
-      <div className="products-grid">
-
-        {filteredProducts.map(
-          (product) => (
-            <ProductCard
-              key={product.id}
-              name={product.name}
-              price={product.price}
-              category={product.category}
-              image={product.image}
-            />
-          )
-        )}
-
-      </div>
-
-    </div>
+    </BrowserRouter>
   );
 }
 
